@@ -18,7 +18,10 @@ struct ChotuApp: App {
             .environmentObject(ble)
             .tint(.black)
             .preferredColorScheme(.light)
-            .onAppear { updateBluetooth(demo: store.demoMode) }
+            .onAppear {
+                ble.onAlert = { store.add($0) }
+                updateBluetooth(demo: store.demoMode)
+            }
             .onChange(of: store.demoMode) { updateBluetooth(demo: $0) }
         }
     }

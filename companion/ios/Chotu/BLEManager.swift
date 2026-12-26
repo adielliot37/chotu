@@ -15,9 +15,15 @@ final class BLEManager: NSObject, ObservableObject {
     @Published private(set) var firmware: String?
     @Published private(set) var lastSeen: Date?
 
+    /// Must save the alert before returning. The pendant deletes its copy after that.
+    var onAlert: ((HelpAlert) -> Void)?
+
     private let chotuService = CBUUID(string: "C4070001-5E0A-4B1D-9C3E-2F6A7B8C9D00")
     private let stateChar = CBUUID(string: "C4070003-5E0A-4B1D-9C3E-2F6A7B8C9D00")
-    private let batteryService = CBUUID(string: "180F")
+    private let eventChar = CBUUID(string: "C4070004-5E0A-4B1D-9C3E-2F6A7B8C9D00")
+    private let confirmChar = CBUUID(string: "C4070005-5E0A-4B1D-9C3E-2F6A7B8C9D00")
+    private let clockChar = CBUUID(string: "C4070006-5E0A-4B1D-9C3E-2F6A7B8C9D00")
+    private let batteryService =CBUUID(string: "180F")
     private let batteryChar = CBUUID(string: "2A19")
     private let infoService = CBUUID(string: "180A")
     private let firmwareChar = CBUUID(string: "2A26")
@@ -96,13 +102,21 @@ extension BLEManager: CBCentralManagerDelegate {
 extension BLEManager: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         for service in peripheral.services ?? [] {
-            peripheral.discoverCharacteristics([stateChar, batteryChar, firmwareChar], for: service)
+            peripheral.discoverCharacteristics(
+                [stateChar, eventChar, confirmChar, clockChar, batteryChar, firmwareChar], for: service)
         }
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        for characteristic in service.characteristics ?? [] {
-            peripheral.readValue(for: characteristic)
+        let characteristics = service.characteristics ?? []
+        // Clock first, so events arrive with real times.
+        if let clock = characteristics.first(where: { $0.uuid == clockChar }) {
+            peripheral.writeValue(bytes(UInt32(Date().timeIntervalSince1970)), for: clock, type: .withResponse)
+        }
+        for characteristic in characteristics {
+            if characteristic.properties.contains(.read) {
+                peripheral.readValue(for: characteristic)
+            }
             if characteristic.properties.contains(.notify) {
                 peripheral.setNotifyValue(true, for: characteristic)
             }
@@ -116,7 +130,35 @@ extension BLEManager: CBPeripheralDelegate {
         case stateChar: status = first == 1 ? .active : .connected
         case batteryChar: battery = Int(first)
         case firmwareChar: firmware = String(data: data, encoding: .utf8)
+        case eventChar: receive(event: [UInt8](data), from: peripheral, in: characteristic.service)
         default: break
         }
+    }
+
+    /// Event layout is in firmware/README.md.
+    private func receive(event: [UInt8], from peripheral: CBPeripheral, in service: CBService?) {
+        guard event.count == 12, let onAlert else { return }
+        let seq = number(event[0..<4])
+        let time = number(event[4..<8])
+        let date = event[10] == 1 ? Date(timeIntervalSince1970: TimeInterval(time)) : nil
+        let key = "\(seq)-\(time)"
+
+        switch event[8] {
+        case 1: onAlert(HelpAlert(text: "Help button pressed", date: date, key: key))
+        case 3: onAlert(HelpAlert(text: "Battery low, \(event[9])%", date: date, key: key))
+        default: break
+        }
+
+        if let confirm = service?.characteristics?.first(where: { $0.uuid == confirmChar }) {
+            peripheral.writeValue(bytes(seq), for: confirm, type: .withResponse)
+        }
+    }
+
+    private func number(_ bytes: ArraySlice<UInt8>) -> UInt32 {
+        bytes.reversed().reduce(0) { $0 << 8 | UInt32($1) }
+    }
+
+    private func bytes(_ value: UInt32) -> Data {
+        withUnsafeBytes(of: value.littleEndian) { Data($0) }
     }
 }

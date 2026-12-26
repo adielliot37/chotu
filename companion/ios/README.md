@@ -4,11 +4,13 @@ SwiftUI app for the family, iOS 16 and later. Not built in Xcode yet.
 
 Screens: device status, family contacts, medicine schedule, help alerts, settings.
 
-Works in code: demo mode, contacts and medicines saved on the phone, pendant status over BLE.
+Works in code: demo mode, contacts and medicines saved on the phone, pendant status over BLE, help presses and low battery synced from the pendant.
 
 Stubs:
 - Pendant audio is not received
-- Help alerts, calls and medicine reminders are not connected
+- Help presses are only listed in the app. Nobody is called or messaged
+- Sync needs the app open. There is no background Bluetooth yet
+- Calls and medicine reminders are not connected
 - Wake word is saved on the phone, not sent to the pendant
 
 ## Build

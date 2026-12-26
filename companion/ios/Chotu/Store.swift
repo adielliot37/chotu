@@ -12,10 +12,13 @@ struct Medicine: Identifiable, Codable {
     var time: Date
 }
 
-struct HelpAlert: Identifiable {
-    let id = UUID()
-    let text: String
-    let date: Date
+struct HelpAlert: Identifiable, Codable {
+    var id = UUID()
+    var text: String
+    /// Nil when the pendant restarted before its clock was set.
+    var date: Date?
+    /// Pendant sequence and raw time, used to skip repeats.
+    var key = ""
 }
 
 /// Family setup, saved on this phone only. Nothing syncs to the server yet.
@@ -24,6 +27,7 @@ final class Store: ObservableObject {
     @Published var wakeWord: String { didSet { defaults.set(wakeWord, forKey: "wakeWord") } }
     @Published var contacts: [Contact] { didSet { save(contacts, "contacts") } }
     @Published var medicines: [Medicine] { didSet { save(medicines, "medicines") } }
+    @Published var alerts: [HelpAlert] { didSet { save(alerts, "alerts") } }
 
     private let defaults = UserDefaults.standard
 
@@ -33,6 +37,12 @@ final class Store: ObservableObject {
         wakeWord = defaults.string(forKey: "wakeWord") ?? "Chotu"
         contacts = Self.load("contacts") ?? []
         medicines = Self.load("medicines") ?? []
+        alerts = Self.load("alerts") ?? []
+    }
+
+    func add(_ alert: HelpAlert) {
+        guard !alerts.contains(where: { $0.key == alert.key }) else { return }
+        alerts.insert(alert, at: 0)
     }
 
     private func save<T: Encodable>(_ value: T, _ key: String) {

@@ -41,7 +41,7 @@ struct DeviceView: View {
                 LabeledContent("Firmware", value: firmware ?? "Unknown")
 
                 if !store.demoMode {
-                    Text("Firmware 0.1.0 always reports 100% battery. It is not measured yet.")
+                    Text("Battery is a rough estimate.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                 }
@@ -134,18 +134,18 @@ struct AlertsView: View {
         NavigationStack {
             List {
                 DemoNote()
-                if store.demoMode {
-                    ForEach(Demo.alerts) { alert in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(alert.text)
-                            Text(alert.date.formatted(date: .abbreviated, time: .shortened))
-                                .font(.footnote)
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                } else {
-                    Text("Help alerts are not connected yet. Do not rely on this app in an emergency.")
+                if !store.demoMode {
+                    Text("Shows button presses synced from the pendant. Nobody is called or messaged yet. Do not rely on this app in an emergency.")
+                        .font(.footnote)
                         .foregroundColor(.secondary)
+                }
+                ForEach(store.demoMode ? Demo.alerts : store.alerts) { alert in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(alert.text)
+                        Text(alert.date?.formatted(date: .abbreviated, time: .shortened) ?? "Time unknown")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    }
                 }
             }
             .listStyle(.plain)
@@ -165,7 +165,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Wake word")
                 } footer: {
-                    Text("Saved on this phone only. The pendant uses its switch for now.")
+                    Text("Saved on this phone only. The pendant uses its button for now.")
                 }
                 Section {
                     Toggle("Demo mode", isOn: $store.demoMode)

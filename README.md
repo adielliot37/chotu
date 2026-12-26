@@ -43,7 +43,7 @@ Pendant mic -> BLE -> phone app -> Sarvam Saaras STT -> intent router -> action 
 ## Status
 The sections above describe the goal. Today:
 - Server: Hindi intent router with test cases, Bulbul voice demo. Not yet run against the live Sarvam API.
-- Firmware v0.1: BLE, switch and LED written. Mic and battery are stubs. Not yet flashed.
+- Firmware v0.2: BLE, button, LED, battery and offline event storage written. Mic is a stub. Not yet compiled or flashed.
 - iPhone app: all screens written, with a demo mode. Not yet built in Xcode.
 - Next: real mic audio, keyterms, wake word, calls and help alerts.
 
