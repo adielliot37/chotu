@@ -34,6 +34,15 @@ Languages: Hindi first, more Indian languages via Sarvam. Note: Marwadi not dire
 ## Architecture
 Pendant mic -> BLE -> phone app -> Sarvam Saaras STT -> intent router -> action (call/alert/schedule) -> Sarvam Bulbul TTS -> phone speaker + family alert
 
+## Repo
+- `server/` intent router and Sarvam clients ([setup and tests](server/README.md))
+- `firmware/` pendant firmware (planned)
+- `companion/` phone app (planned)
+- `docs/` [intent reference](docs/intents.md)
+
+## Status
+Day 2: first version of the Hindi intent router (text in, Devanagari and Roman script) with test cases. Sarvam clients are written but not yet run against the live API. Keyterms, firmware and the companion app are next.
+
 ## Open source
 MIT. Hardware notes, firmware, companion app and server code in this repo.
 
