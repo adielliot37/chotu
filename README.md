@@ -1,15 +1,15 @@
-# Chotu — Har Ghar Ka Chotu
+# Chotu: Har Ghar Ka Chotu
 
 Senior voice helper pendant for India. Grandparents speak Hindi/regional language, no screen, no English, no smartphone skill. Family sets up once.
 
-Wake word: "Chotu" — Hindi for small one / grandson. Device is their Chotu, always paas.
+Wake word: "Chotu", Hindi for small one / grandson. Device is their Chotu, always paas.
 
 ## Problem
 Crores of seniors in India speak regional language, live alone or family far, cannot use English apps. Grandsons not always around for daily tasks.
 
 ## Intents v1
 1. Call family member by name
-2. Medicine schedule — which tablet, did I take it
+2. Medicine schedule: which tablet, did I take it
 3. Help/SOS alert to family
 
 Roadmap: cab help, news/weather, read messages aloud, reminders by voice.
@@ -17,15 +17,15 @@ Roadmap: cab help, news/weather, read messages aloud, reminders by voice.
 ## Hardware (open source)
 - Seeed Studio XIAO nRF52840 (BLE)
 - Microphone + battery attached, pendant form factor
-- No speaker on pendant — phone speaker plays voice reply
+- No speaker on pendant, phone speaker plays voice reply
 - Custom firmware (not Omi stock), BLE audio stream to companion phone app
 
 ## Firmware
 Custom firmware on nRF52840: wake-word listening, BLE audio streaming, battery/LED status. Open source in this repo.
 
 ## Sarvam AI stack
-- Saaras STT — Hindi-first, dialect-tolerant, keyterms (Chotu, family names, medicines)
-- Bulbul TTS — Hindi voice reply, slow/clear for seniors
+- Saaras STT: Hindi-first, dialect-tolerant, keyterms (Chotu, family names, medicines)
+- Bulbul TTS: Hindi voice reply, slow/clear for seniors
 - Sarvam translation / language ID for regional languages
 - Indus / Sarvam APIs for intent + reply generation
 
@@ -35,13 +35,17 @@ Languages: Hindi first, more Indian languages via Sarvam. Note: Marwadi not dire
 Pendant mic -> BLE -> phone app -> Sarvam Saaras STT -> intent router -> action (call/alert/schedule) -> Sarvam Bulbul TTS -> phone speaker + family alert
 
 ## Repo
-- `server/` intent router and Sarvam clients ([setup and tests](server/README.md))
-- `firmware/` pendant firmware (planned)
-- `companion/` phone app (planned)
+- `server/` intent router, Sarvam clients, voice demo ([setup](server/README.md))
+- `firmware/` pendant firmware ([build and flash](firmware/README.md))
+- `companion/ios/` iPhone app ([build](companion/ios/README.md))
 - `docs/` [intent reference](docs/intents.md)
 
 ## Status
-Day 2: first version of the Hindi intent router (text in, Devanagari and Roman script) with test cases. Sarvam clients are written but not yet run against the live API. Keyterms, firmware and the companion app are next.
+The sections above describe the goal. Today:
+- Server: Hindi intent router with test cases, Bulbul voice demo. Not yet run against the live Sarvam API.
+- Firmware v0.1: BLE, switch and LED written. Mic and battery are stubs. Not yet flashed.
+- iPhone app: all screens written, with a demo mode. Not yet built in Xcode.
+- Next: real mic audio, keyterms, wake word, calls and help alerts.
 
 ## Open source
 MIT. Hardware notes, firmware, companion app and server code in this repo.
