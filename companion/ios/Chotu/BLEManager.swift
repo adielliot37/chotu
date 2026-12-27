@@ -47,6 +47,7 @@ final class BLEManager: NSObject, ObservableObject {
         central?.stopScan()
         if let pendant { central?.cancelPeripheralConnection(pendant) }
         pendant = nil
+        battery = nil
         status = .off
     }
 
@@ -59,6 +60,7 @@ final class BLEManager: NSObject, ObservableObject {
     private func lost(_ peripheral: CBPeripheral) {
         guard peripheral == pendant else { return }
         pendant = nil
+        battery = nil
         scan()
     }
 }
@@ -69,6 +71,7 @@ extension BLEManager: CBCentralManagerDelegate {
             scan()
         } else {
             pendant = nil
+            battery = nil
             status = .off
         }
     }
@@ -124,7 +127,7 @@ extension BLEManager: CBPeripheralDelegate {
     }
 
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
-        guard peripheral == pendant, let data = characteristic.value, let first = data.first else { return }
+        guard error == nil, peripheral == pendant, let data = characteristic.value, let first = data.first else { return }
         lastSeen = Date()
         switch characteristic.uuid {
         case stateChar: status = first == 1 ? .active : .connected

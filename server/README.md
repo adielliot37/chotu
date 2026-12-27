@@ -3,6 +3,7 @@
 Python 3.10+, standard library only.
 
 - `chotu/router.py`: Hindi text to intent (help, call, medicine)
+- `chotu/replies.py`: Hindi reply for each intent
 - `chotu/sarvam.py`: Saaras STT, Bulbul TTS, Mayura translate
 
 Set `SARVAM_API_KEY` in the environment before calling Sarvam. The tests do not need it.
@@ -24,6 +25,19 @@ start chotu_demo.wav
 ```
 
 With no key it runs in mock mode and saves a beep as `chotu_mock.wav`.
+
+## Full voice loop
+
+Hindi question to Saaras, then the intent router, then a Hindi reply from Bulbul:
+
+```
+python voice_loop.py
+start chotu_reply.wav
+```
+
+With no file, Bulbul speaks a test question and Saaras transcribes it, so no mic is needed. Pass a wav to use your own voice, or `--text "राहुल को फोन करो"` to skip Saaras. With no key it runs in mock mode.
+
+Replies only confirm what was heard. Calls, alerts and the dose log are not connected.
 
 ## Testing note
 

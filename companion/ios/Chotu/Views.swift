@@ -19,7 +19,7 @@ struct DeviceView: View {
     private var status: String { store.demoMode ? "Connected" : ble.status.rawValue }
     private var online: Bool { store.demoMode || ble.status == .connected || ble.status == .active }
     private var battery: Int? { store.demoMode ? 82 : ble.battery }
-    private var firmware: String? { store.demoMode ? "0.1.0" : ble.firmware }
+    private var firmware: String? { store.demoMode ? "0.2.0" : ble.firmware }
     private var lastSeen: Date? { store.demoMode ? Date() : ble.lastSeen }
 
     var body: some View {
