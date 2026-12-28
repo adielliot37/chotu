@@ -4,7 +4,7 @@ import CoreBluetooth
 /// STUB: the audio stream is not received yet.
 final class BLEManager: NSObject, ObservableObject {
     enum Status: String {
-        case off = "Bluetooth unavailable"
+        case off = "Bluetooth off"
         case searching = "Searching"
         case connected = "Connected"
         case active = "Active"
@@ -12,8 +12,12 @@ final class BLEManager: NSObject, ObservableObject {
 
     @Published private(set) var status = Status.off
     @Published private(set) var battery: Int?
-    @Published private(set) var firmware: String?
-    @Published private(set) var lastSeen: Date?
+    @Published private(set) var firmware = UserDefaults.standard.string(forKey: "firmware") {
+        didSet { UserDefaults.standard.set(firmware, forKey: "firmware") }
+    }
+    @Published private(set) var lastSeen = UserDefaults.standard.object(forKey: "lastSeen") as? Date {
+        didSet { UserDefaults.standard.set(lastSeen, forKey: "lastSeen") }
+    }
 
     /// Must save the alert before returning. The pendant deletes its copy after that.
     var onAlert: ((HelpAlert) -> Void)?
