@@ -51,4 +51,4 @@ Runs the voice loop, then records its output with the audio, 15 seconds or longe
 
 ## Testing note
 
-The Sarvam tests use mocked responses. The clients have not been run against the live API yet.
+The Sarvam tests use mocked responses. Saaras, Bulbul and Mayura were also run by hand against the live API on 28 Dec 2026, using speech made by Bulbul, not a real speaker.

@@ -1,6 +1,6 @@
 """Sarvam clients: Saaras STT, Bulbul TTS, Mayura translate.
 
-Model and field names are not yet checked against the live API.
+All three calls were run against the live API on 28 Dec 2026.
 """
 
 import base64
