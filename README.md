@@ -42,7 +42,7 @@ Pendant mic -> BLE -> phone app -> Sarvam Saaras STT -> intent router -> action 
 
 ## Status
 The sections above describe the goal. Today:
-- Server: Hindi intent router with test cases, Bulbul voice demo, Saaras to Bulbul voice loop, run live on Sarvam with a synthetic voice. Not yet tried with a real speaker.
+- Server: Hindi intent router with test cases, Bulbul voice demo, Saaras to Bulbul voice loop, run live on Sarvam. Four Hindi lines (medicine times, call, help, dose taken) worked with one real speaker on a Mac mic. Not yet tried with seniors or in a noisy room.
 - Firmware v0.2: BLE, button, LED, battery and offline event storage written. Mic is a stub. Runs on the board. A 3 second hold on the button input, tested with a wire from D1 to GND, reaches the iPhone app as one help alert.
 - iPhone app: runs on an iPhone 15. Connects to the pendant and saves help alerts, with the app open and in the background. Alerts stay on that phone, nobody is called yet.
 - Next: real mic audio, keyterms, wake word, calls and help alerts.

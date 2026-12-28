@@ -39,6 +39,16 @@ With no file, Bulbul speaks a test question and Saaras transcribes it, so no mic
 
 Replies only confirm what was heard. Calls, alerts and the dose log are not connected.
 
+## Talk to it on a Mac
+
+Needs ffmpeg and a MacBook Air, the mic name is set in the script. Put `SARVAM_API_KEY=your key` in `.env` in the repo root, then:
+
+```
+./talk.sh
+```
+
+Speak after the beep. It records 6 seconds and plays the reply.
+
 ## Record a demo video
 
 Windows, needs ffmpeg. Do not move the mouse while it runs:
@@ -51,4 +61,4 @@ Runs the voice loop, then records its output with the audio, 15 seconds or longe
 
 ## Testing note
 
-The Sarvam tests use mocked responses. Saaras, Bulbul and Mayura were also run by hand against the live API on 28 Dec 2026, using speech made by Bulbul, not a real speaker.
+The Sarvam tests use mocked responses. Saaras, Bulbul and Mayura were also run by hand against the live API on 28 Dec 2026, using speech made by Bulbul. Saaras and Bulbul were then tested with one real speaker through `talk.sh`, four lines, all heard correctly.
