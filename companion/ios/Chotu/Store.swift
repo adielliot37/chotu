@@ -40,9 +40,11 @@ final class Store: ObservableObject {
         alerts = Self.load("alerts") ?? []
     }
 
-    func add(_ alert: HelpAlert) {
-        guard !alerts.contains(where: { $0.key == alert.key }) else { return }
+    /// Returns false for a repeat.
+    func add(_ alert: HelpAlert) -> Bool {
+        guard !alerts.contains(where: { $0.key == alert.key }) else { return false }
         alerts.insert(alert, at: 0)
+        return true
     }
 
     private func save<T: Encodable>(_ value: T, _ key: String) {

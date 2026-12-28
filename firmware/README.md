@@ -2,7 +2,7 @@
 
 Custom PlatformIO firmware for the Seeed XIAO nRF52840.
 
-v0.2 has not been compiled or flashed yet.
+v0.2 runs on the board. Tested over BLE from a PC: advertising, connecting, battery, state and device info. Not tested yet: button presses and event sync.
 
 ## Layout
 
@@ -24,7 +24,7 @@ Audio is not stored. It is only streamed while the phone is connected.
 
 Stubs and limits:
 - Mic is a stub: it sends a 200 Hz test tone
-- Battery percent is a rough estimate, not calibrated
+- Battery percent is a rough estimate, not calibrated. On USB power it jumped between 46 and 94
 - Button on D1 to GND is an assumption, see `config.h`. It must be a push button, not a slide switch
 - No wake word
 - BLE is open. Set `BLE_SECURITY` in `config.h` to require pairing before real use
@@ -62,8 +62,22 @@ With no confirm, the pendant sends the event again after 2 seconds. The app shou
 cd firmware
 python -m pip install platformio
 python -m platformio run
+python -m platformio device list
 python -m platformio run -t upload
 python -m platformio device monitor
 ```
 
-If upload fails, double tap reset and check the port with `python -m platformio device list`. It can change in bootloader mode.
+Before uploading:
+1. Use a USB cable that carries data, plugged straight into the PC
+2. Close anything using COM7, such as a serial monitor
+3. Check that COM7 is in the device list
+
+If upload fails:
+1. Double tap reset. The board restarts in bootloader mode, often on a different port
+2. Run `python -m platformio device list` and find the new port
+3. Upload to it, for example COM8: `python -m platformio run -t upload --upload-port COM8`
+4. Still failing: add `-v` to the upload command and keep the full output
+
+After flashing with no phone near, the LED should give a short blue blink every 3 seconds.
+
+It accepts one connection and stops advertising while connected. If a scan does not find it, check whether a phone nearby is already connected (green blink).

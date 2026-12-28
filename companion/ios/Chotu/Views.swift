@@ -135,7 +135,7 @@ struct AlertsView: View {
             List {
                 DemoNote()
                 if !store.demoMode {
-                    Text("Shows button presses synced from the pendant. Nobody is called or messaged yet. Do not rely on this app in an emergency.")
+                    Text("Alerts from the pendant show on this phone only. Nobody is called or messaged yet. Do not rely on this app in an emergency.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                 }

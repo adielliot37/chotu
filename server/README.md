@@ -39,6 +39,16 @@ With no file, Bulbul speaks a test question and Saaras transcribes it, so no mic
 
 Replies only confirm what was heard. Calls, alerts and the dose log are not connected.
 
+## Record a demo video
+
+Windows, needs ffmpeg. Do not move the mouse while it runs:
+
+```
+python record_demo.py
+```
+
+Runs the voice loop, then records its output with the audio, 15 seconds or longer. Saves `demo-real.mp4` in the repo root. With no key the video says mock mode and plays a beep.
+
 ## Testing note
 
 The Sarvam tests use mocked responses. The clients have not been run against the live API yet.

@@ -4,6 +4,7 @@ import SwiftUI
 struct ChotuApp: App {
     @StateObject private var store = Store()
     @StateObject private var ble = BLEManager()
+    private let notifier = Notifier()
 
     var body: some Scene {
         WindowGroup {
@@ -19,7 +20,9 @@ struct ChotuApp: App {
             .tint(.black)
             .preferredColorScheme(.light)
             .onAppear {
-                ble.onAlert = { store.add($0) }
+                ble.onAlert = { alert in
+                    if store.add(alert) { notifier.show(alert) }
+                }
                 updateBluetooth(demo: store.demoMode)
             }
             .onChange(of: store.demoMode) { updateBluetooth(demo: $0) }
@@ -27,6 +30,11 @@ struct ChotuApp: App {
     }
 
     private func updateBluetooth(demo: Bool) {
-        if demo { ble.stop() } else { ble.start() }
+        if demo {
+            ble.stop()
+        } else {
+            notifier.start()
+            ble.start()
+        }
     }
 }

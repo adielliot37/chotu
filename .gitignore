@@ -2,6 +2,8 @@
 __pycache__/
 *.log
 *.wav
+*.mp4
 .DS_Store
 *.xcodeproj/
+companion/ios/Info.plist
 .pio/
