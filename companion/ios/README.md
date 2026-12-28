@@ -1,10 +1,12 @@
 # Chotu for iPhone
 
-SwiftUI app for the family, iOS 16 and later. Not built in Xcode yet.
+SwiftUI app for the family, iOS 16 and later. Built with Xcode 26.3 and run on an iPhone 15.
 
 Screens: device status, family contacts, medicine schedule, help alerts, settings.
 
-Works in code: demo mode, contacts and medicines saved on the phone, pendant status over BLE, help presses and low battery synced from the pendant and shown as notifications on this phone, including in the background.
+Tested with the pendant: connecting, firmware version, and one help alert per 3 second hold, with the app open and in the background.
+
+Written, not all tested: demo mode, contacts and medicines saved on the phone, pendant status over BLE, help presses and low battery synced from the pendant and shown as notifications on this phone, including in the background.
 
 Stubs:
 - Pendant audio is not received

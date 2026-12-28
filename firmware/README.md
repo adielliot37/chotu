@@ -2,7 +2,7 @@
 
 Custom PlatformIO firmware for the Seeed XIAO nRF52840.
 
-v0.2 runs on the board. Tested over BLE from a PC: advertising, connecting, battery, state and device info. Not tested yet: button presses and event sync.
+v0.2 runs on the board. Tested over BLE from a PC: advertising, connecting, battery, state and device info. Tested with the iPhone app: a 3 second hold sends one help event. The hold was done with a wire from D1 to GND, not a real button. Not tested yet: short press, and events saved while no phone is connected.
 
 ## Layout
 

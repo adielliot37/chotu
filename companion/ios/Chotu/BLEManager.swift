@@ -23,7 +23,7 @@ final class BLEManager: NSObject, ObservableObject {
     private let eventChar = CBUUID(string: "C4070004-5E0A-4B1D-9C3E-2F6A7B8C9D00")
     private let confirmChar = CBUUID(string: "C4070005-5E0A-4B1D-9C3E-2F6A7B8C9D00")
     private let clockChar = CBUUID(string: "C4070006-5E0A-4B1D-9C3E-2F6A7B8C9D00")
-    private let batteryService =CBUUID(string: "180F")
+    private let batteryService = CBUUID(string: "180F")
     private let batteryChar = CBUUID(string: "2A19")
     private let infoService = CBUUID(string: "180A")
     private let firmwareChar = CBUUID(string: "2A26")
