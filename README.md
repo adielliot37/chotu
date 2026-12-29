@@ -1,5 +1,11 @@
 # Chotu: Har Ghar Ka Chotu
 
+**Demo video:** [watch demo](https://muse.ai/files/1449139094957921/1192264939828895/icvw7l3mdnqz7uauq1bw8gup/chotu-demo.mp4) | [repo copy](docs/chotu-demo.mp4)
+
+![Chotu pendant](docs/pendant.jpg)
+
+![Inside Chotu: XIAO nRF52840, battery, switch](docs/pendant-inside.jpg)
+
 Senior voice helper pendant for India. Grandparents speak Hindi/regional language, no screen, no English, no smartphone skill. Family sets up once.
 
 Wake word: "Chotu", Hindi for small one / grandson. Device is their Chotu, always paas.
@@ -41,11 +47,14 @@ Pendant mic -> BLE -> phone app -> Sarvam Saaras STT -> intent router -> action 
 - `docs/` [intent reference](docs/intents.md)
 
 ## Status
-The sections above describe the goal. Today:
+Final demo build, 29 Dec 2026. Live Sarvam loop verified: Hindi question, Saaras text, Bulbul medicine reply. Pendant flashed (firmware 0.2.0), BLE connected to iPhone app, help button alert received on phone and watch. Details:
 - Server: Hindi intent router with test cases, Bulbul voice demo, Saaras to Bulbul voice loop, run live on Sarvam. Four Hindi lines (medicine times, call, help, dose taken) worked with one real speaker on a Mac mic. Not yet tried with seniors or in a noisy room.
 - Firmware v0.2: BLE, button, LED, battery and offline event storage written. Mic is a stub. Runs on the board. A 3 second hold on the button input, tested with a wire from D1 to GND, reaches the iPhone app as one help alert.
 - iPhone app: runs on an iPhone 15. Connects to the pendant and saves help alerts, with the app open and in the background. Alerts stay on that phone, nobody is called yet.
 - Next: real mic audio, keyterms, wake word, calls and help alerts.
+
+## Run
+Set SARVAM_API_KEY in your environment (never commit it), then run server/voice_loop.py. Firmware and iOS build steps are linked above.
 
 ## Open source
 MIT. Hardware notes, firmware, companion app and server code in this repo.
